@@ -2,9 +2,11 @@
 
 A reproducible retail analytics pipeline for CS323L Big Data Analytics, Track B, E-Commerce and Retail. It identifies best-selling merchandise, measures repeat purchasing across customer segments, and checks whether product associations discovered in earlier invoices recur in later baskets.
 
-**Team** · Mashhood Farqaleet (233807, repository owner), Faizan Ali (233574), Muhammad Muneeb (233560)
+## Project files
 
-**Instructor** · Mr. Abdul Ghani · Air University, Multan Campus
+The numbered pipeline lives in [`code/`](code/), the local service setup in [`infra/`](infra/), and the entry point in [`run.sh`](run.sh).
+
+[Project report (PDF)](docs/CS323L_Project_Group_233807.pdf) · [Editable report (Word)](docs/CS323L_Project_Group_233807.docx)
 
 ## What the pipeline answers
 
