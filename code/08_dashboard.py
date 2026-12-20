@@ -46,7 +46,11 @@ rules = [
     row for row in baskets["rules"]
     if row["all_segments"] == 1 and row["enough_pairs"] and row["test_lift"] is not None
 ]
-rules = sorted(rules, key=lambda row: (-row["test_lift"], -row["pair_count"]))[:7]
+pairs = {}
+for row in sorted(rules, key=lambda item: (-item["test_lift"], -item["pair_count"], item["lhs"], item["rhs"])):
+    pair = tuple(sorted((row["lhs"], row["rhs"])))
+    pairs.setdefault(pair, row)
+rules = list(pairs.values())[:7]
 teal, navy = "#147d77", "#245787"
 top = products[0]
 bars = list(reversed(products))
@@ -71,17 +75,17 @@ segment_fig = figure(go.Bar(
 segment_fig.update_yaxes(tickformat=".0%", range=[0, 1])
 rule_fig = figure(go.Bar(
     x=[r["test_lift"] for r in reversed(rules)],
-    y=[f'{r["lhs"]} → {r["rhs"]}' for r in reversed(rules)],
+    y=[" + ".join(sorted((r["lhs"], r["rhs"]))) for r in reversed(rules)],
     customdata=[[r["lhs_description"], r["rhs_description"], r["pair_count"]]
                 for r in reversed(rules)],
     marker_color=navy, orientation="h",
-    hovertemplate="%{customdata[0]} → %{customdata[1]}<br>Lift %{x:.2f}<br>"
+    hovertemplate="%{customdata[0]} + %{customdata[1]}<br>Lift %{x:.2f}<br>"
                   "%{customdata[2]} matching baskets<extra></extra>",
 ), x_title="Lift in later invoices", margin_left=104)
 rule_fig.add_vline(x=1, line_dash="dash", line_color="#67788a")
 if rules:
     strongest = rules[0]
-    rule_caption = (f'{strongest["lhs"]} → {strongest["rhs"]} reached '
+    rule_caption = (f'{strongest["lhs"]} and {strongest["rhs"]} reached '
                     f'{strongest["test_lift"]:.2f} lift across {strongest["pair_count"]} matching later baskets.')
 else:
     rule_caption = "The selected rules had fewer than 20 matching later baskets."

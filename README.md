@@ -14,9 +14,15 @@ A reproducible retail analytics pipeline for CS323L Big Data Analytics, Track B,
 
 ## Full-data results
 
-The measured Docker run ingested **1,067,371** raw lines and retained **1,003,214** merchandise lines across **39,516** eligible invoices. SKU **84077**, World War 2 Gliders, led by volume with **106,139 units**.
+The measured Docker run ingested **1,067,371** raw lines and retained **1,003,214** merchandise lines across **39,516** eligible invoices. SKU **84077**, World War 2 Gliders, led by volume with **106,139 units**. SKU **22423**, Regency Cakestand 3 Tier, led by sales value at **£330,590.32**.
 
 On the September 2011 cohort, **49.0% of 2,768 customers** bought again within 60 days. Logistic regression reached **0.729 ROC AUC** and **66.2% accuracy**, compared with **51.0%** for the training-majority baseline. At the default classification threshold, precision was **79.7%** and recall was **41.5%**. The three K-Means segments had held-out silhouette **0.516**. The most frequent-buying segment had a **79.6%** observed repeat rate.
+
+FP-Growth generated 40 candidate product rules for later evaluation. Red spotty paper plates → red spotty paper cups had **43 joint purchases in 3,754 later invoices**. This gave **1.15% support**, **55.1% confidence**, and **37.63 lift**. Cups were rare overall, so the high relative lift represents a small share of all invoices.
+
+![Dashboard from the full Online Retail II run showing unit sales, monthly sales, repeat purchasing, and later basket rules](docs/dashboard.png)
+
+[Open the dashboard HTML](dashboard/retail-retention.html) · [Measured output files](docs/results/) · [Demo runbook](docs/demo.md)
 
 ## Data and architecture
 
@@ -44,6 +50,8 @@ The five Vs here are the million-row volume, two years of timestamped transactio
 ## Run the pipeline
 
 Run on Linux with Java, Hadoop/HDFS, Spark with PySpark, HiveServer2/Beeline, Python 3.9 or later, and a reachable MongoDB service. Use the lab installation where available. The scripts run Spark in local worker mode by default, while input and analytical tables use HDFS.
+
+The measured run used Hadoop **3.4.1**, Spark **4.0.1**, Hive **4.2.1**, MongoDB **7.0.50**, Python **3.9.25**, and Plotly **6.3.1**. HDFS reported one live DataNode and replication factor one.
 
 Download the official workbook or full CSV ZIP using the links above. Keep the download outside version control. With the lab services running and their Hadoop client configuration active, install the Python dependencies and run:
 

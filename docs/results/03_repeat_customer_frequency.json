@@ -1,0 +1,18 @@
+[
+  {
+    "invoice_band": "1",
+    "customers": 1618
+  },
+  {
+    "invoice_band": "2–4",
+    "customers": 2093
+  },
+  {
+    "invoice_band": "5–9",
+    "customers": 1180
+  },
+  {
+    "invoice_band": "10+",
+    "customers": 961
+  }
+]

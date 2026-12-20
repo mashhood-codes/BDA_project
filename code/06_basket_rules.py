@@ -45,7 +45,7 @@ summary = evaluated.rollup(*rule_keys, "segment").agg(
     F.sum(F.col("has_lhs").cast("int")).alias("lhs_count"),
     F.sum(F.col("has_rhs").cast("int")).alias("rhs_count"),
     F.sum((F.col("has_lhs") & F.col("has_rhs")).cast("int")).alias("pair_count"),
-).where("rhs IS NOT NULL AND (all_segments = 1 OR segment IS NOT NULL)")
+).where("train_lift IS NOT NULL AND (all_segments = 1 OR segment IS NOT NULL)")
 summary = (
     summary.withColumn("test_support", F.col("pair_count") / F.col("baskets"))
     .withColumn("test_confidence", F.expr("try_divide(pair_count, lhs_count)"))

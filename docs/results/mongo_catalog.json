@@ -1,0 +1,93 @@
+{
+  "01_highest_grossing_products_in_best_sellers": [
+    {
+      "_id": "85123A",
+      "stock_code": "85123A",
+      "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "units": 94719,
+      "sales_gbp": 261168.73
+    },
+    {
+      "_id": "85099B",
+      "stock_code": "85099B",
+      "description": "RED RETROSPOT JUMBO BAG",
+      "units": 97176,
+      "sales_gbp": 182680.98
+    },
+    {
+      "_id": "23843",
+      "stock_code": "23843",
+      "description": "PAPER CRAFT , LITTLE BIRDIE",
+      "units": 80995,
+      "sales_gbp": 168469.6
+    },
+    {
+      "_id": "84879",
+      "stock_code": "84879",
+      "description": "ASSORTED COLOUR BIRD ORNAMENT",
+      "units": 80082,
+      "sales_gbp": 129324.49
+    },
+    {
+      "_id": "23166",
+      "stock_code": "23166",
+      "description": "MEDIUM CERAMIC TOP STORAGE JAR",
+      "units": 78033,
+      "sales_gbp": 81700.92
+    }
+  ],
+  "02_complete_months_by_sales": [
+    {
+      "_id": "2011-11",
+      "month": "2011-11",
+      "invoices": 2751,
+      "sales_gbp": 1452112.69
+    },
+    {
+      "_id": "2010-11",
+      "month": "2010-11",
+      "invoices": 2719,
+      "sales_gbp": 1429553.47
+    },
+    {
+      "_id": "2011-10",
+      "month": "2011-10",
+      "invoices": 2005,
+      "sales_gbp": 1103310.96
+    },
+    {
+      "_id": "2010-10",
+      "month": "2010-10",
+      "invoices": 2244,
+      "sales_gbp": 1094357.68
+    },
+    {
+      "_id": "2011-09",
+      "month": "2011-09",
+      "invoices": 1818,
+      "sales_gbp": 1028313.8
+    }
+  ],
+  "03_customers_by_order_frequency": [
+    {
+      "_id": "2\u20134",
+      "invoice_band": "2\u20134",
+      "customers": 2093
+    },
+    {
+      "_id": "1",
+      "invoice_band": "1",
+      "customers": 1618
+    },
+    {
+      "_id": "5\u20139",
+      "invoice_band": "5\u20139",
+      "customers": 1180
+    },
+    {
+      "_id": "10+",
+      "invoice_band": "10+",
+      "customers": 961
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+Hadoop 3.4.1
+Source code repository https://github.com/apache/hadoop.git -r 4d7825309348956336b8f06a08322b78422849b1
+Compiled by mthakur on 2024-10-09T14:57Z
+Compiled on platform linux-x86_64
+Compiled with protoc 3.23.4
+From source with checksum 7292fe9dba5e2e44e3a9f763fce3e680
+This command was run using /opt/hadoop/share/hadoop/common/hadoop-common-3.4.1.jar
+Found 3 items
+-rw-r--r--   1 root supergroup        428 2026-12-20 13:49 /projects/bda-retail-retention/raw/manifest.json
+-rw-r--r--   1 root supergroup     14.5 M 2026-12-20 13:49 /projects/bda-retail-retention/raw/online_retail_II.csv.zip
+-rw-r--r--   1 root supergroup    119.9 M 2026-12-20 13:49 /projects/bda-retail-retention/raw/transactions.csv
+online_retail_II.csv.zip 15217139 bytes replication=1 block_size=134217728
+transactions.csv 125755321 bytes replication=1 block_size=134217728
+FSCK started by root (auth:SIMPLE) from /127.0.0.1 for path /projects/bda-retail-retention/raw at Sun Dec 20 13:49:39 GMT 2026
+
+/projects/bda-retail-retention/raw <dir>
+/projects/bda-retail-retention/raw/manifest.json 428 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1343412918-172.19.0.4-1797774343616:blk_1073741827_1003 len=428 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:19866,DS-cf563503-a859-4bf9-8560-f39bfc0e3c98,DISK]]
+
+/projects/bda-retail-retention/raw/online_retail_II.csv.zip 15217139 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1343412918-172.19.0.4-1797774343616:blk_1073741825_1001 len=15217139 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:19866,DS-cf563503-a859-4bf9-8560-f39bfc0e3c98,DISK]]
+
+/projects/bda-retail-retention/raw/transactions.csv 125755321 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1343412918-172.19.0.4-1797774343616:blk_1073741826_1002 len=125755321 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:19866,DS-cf563503-a859-4bf9-8560-f39bfc0e3c98,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			1
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	140972888 B
+ Total files:	3
+ Total blocks (validated):	3 (avg. block size 46990962 B)
+ Minimally replicated blocks:	3 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 20 13:49:39 GMT 2026 in 45 milliseconds
+
+
+The filesystem under path '/projects/bda-retail-retention/raw' is HEALTHY

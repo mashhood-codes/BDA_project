@@ -1,0 +1,63 @@
+0: jdbc:hive2://127.0.0.1:11000/default> CREATE DATABASE IF NOT EXISTS retail_retention;
+0: jdbc:hive2://127.0.0.1:11000/default> USE retail_retention;
+0: jdbc:hive2://127.0.0.1:11000/default> 
+0: jdbc:hive2://127.0.0.1:11000/default> CREATE EXTERNAL TABLE IF NOT EXISTS sales (
+. . . . . . . . . . . . . . . . . . . .>     invoice STRING, stock_code STRING, description STRING, quantity INT,
+. . . . . . . . . . . . . . . . . . . .>     invoice_date TIMESTAMP, unit_price DECIMAL(14,4), customer_id STRING,
+. . . . . . . . . . . . . . . . . . . .>     country STRING, line_sales DECIMAL(24,4), month STRING
+. . . . . . . . . . . . . . . . . . . .> ) STORED AS PARQUET LOCATION '${hivevar:root}/curated/sales';
+0: jdbc:hive2://127.0.0.1:11000/default> 
+0: jdbc:hive2://127.0.0.1:11000/default> CREATE EXTERNAL TABLE IF NOT EXISTS invoices (
+. . . . . . . . . . . . . . . . . . . .>     invoice STRING, invoice_date TIMESTAMP, customer_id STRING,
+. . . . . . . . . . . . . . . . . . . .>     items ARRAY<STRING>, invoice_sales DECIMAL(34,4), units BIGINT
+. . . . . . . . . . . . . . . . . . . .> ) STORED AS PARQUET LOCATION '${hivevar:root}/curated/invoices';
+0: jdbc:hive2://127.0.0.1:11000/default> 
+0: jdbc:hive2://127.0.0.1:11000/default> ALTER TABLE sales SET LOCATION '${hivevar:root}/curated/sales';
+0: jdbc:hive2://127.0.0.1:11000/default> ALTER TABLE invoices SET LOCATION '${hivevar:root}/curated/invoices';
+0: jdbc:hive2://127.0.0.1:11000/default> 
+0: jdbc:hive2://127.0.0.1:11000/default> -- Hive Q4. Which products earn the most merchandise sales?
+0: jdbc:hive2://127.0.0.1:11000/default> SELECT stock_code, MAX(description) AS description, ROUND(SUM(line_sales), 2) AS sales_gbp
+. . . . . . . . . . . . . . . . . . . .> FROM sales GROUP BY stock_code ORDER BY sales_gbp DESC, stock_code LIMIT 10;
+stock_code	description	sales_gbp
+22423	REGENCY CAKESTAND 3 TIER	330590.32
+85123A	WHITE HANGING HEART T-LIGHT HOLDER	261168.73
+85099B	RED RETROSPOT JUMBO BAG	182680.98
+23843	PAPER CRAFT , LITTLE BIRDIE	168469.60
+47566	PARTY BUNTING	148318.28
+84879	ASSORTED COLOUR BIRD ORNAMENT	129324.49
+22086	PAPER CHAIN KIT 50'S CHRISTMAS	117760.29
+23166	MEDIUM CERAMIC TOP STORAGE JAR	81700.92
+79321	CHILLI LIGHTS	80540.88
+22197	SMALL POPCORN HOLDER	79520.20
+0: jdbc:hive2://127.0.0.1:11000/default> 
+0: jdbc:hive2://127.0.0.1:11000/default> -- Hive Q5. Where are customers and merchandise sales concentrated?
+0: jdbc:hive2://127.0.0.1:11000/default> SELECT country, COUNT(DISTINCT customer_id) AS known_customers,
+. . . . . . . . . . . . . . . . . . . .>        COUNT(DISTINCT invoice) AS invoices, ROUND(SUM(line_sales), 2) AS sales_gbp
+. . . . . . . . . . . . . . . . . . . .> FROM sales GROUP BY country ORDER BY sales_gbp DESC, country LIMIT 10;
+country	known_customers	invoices	sales_gbp
+United Kingdom	5334	36184	16799849.90
+EIRE	3	581	623414.16
+Netherlands	22	216	549773.41
+Germany	107	753	383289.00
+France	93	598	311090.29
+Australia	15	89	167800.01
+Spain	38	144	97766.75
+Switzerland	22	85	94024.59
+Sweden	19	99	86319.14
+Denmark	12	42	67422.69
+0: jdbc:hive2://127.0.0.1:11000/default> 
+0: jdbc:hive2://127.0.0.1:11000/default> -- Hive Q6. How many invoices contain one or several distinct SKUs?
+0: jdbc:hive2://127.0.0.1:11000/default> SELECT CASE WHEN SIZE(items) = 1 THEN '1' WHEN SIZE(items) <= 5 THEN '2-5'
+. . . . . . . . . . . . . . . . . . . .>             WHEN SIZE(items) <= 15 THEN '6-15' ELSE '16+' END AS basket_size,
+. . . . . . . . . . . . . . . . . . . .>        COUNT(*) AS invoices
+. . . . . . . . . . . . . . . . . . . .> FROM invoices
+. . . . . . . . . . . . . . . . . . . .> GROUP BY CASE WHEN SIZE(items) = 1 THEN '1' WHEN SIZE(items) <= 5 THEN '2-5'
+. . . . . . . . . . . . . . . . . . . .>               WHEN SIZE(items) <= 15 THEN '6-15' ELSE '16+' END
+. . . . . . . . . . . . . . . . . . . .> ORDER BY MIN(SIZE(items));
+basket_size	invoices
+1	3208
+2-5	5625
+6-15	11052
+16+	19631
+0: jdbc:hive2://127.0.0.1:11000/default> 
+0: jdbc:hive2://127.0.0.1:11000/default> 

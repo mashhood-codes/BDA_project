@@ -28,6 +28,9 @@ assert all(0 <= metrics[key] <= 1 for key in ("roc_auc", "pr_auc", "accuracy", "
 rules = read("basket_rules")
 assert 0 < rules["evaluation_baskets"] < rules["training_baskets"]
 assert rules["candidate_rules"] > 0
+rule_segments = {(row["lhs"], row["rhs"], row["segment"]) for row in rules["rules"]}
+assert len(rule_segments) == len(rules["rules"])
+assert sum(row["all_segments"] for row in rules["rules"]) == rules["candidate_rules"]
 for row in rules["rules"]:
     lhs, rhs, pair, total = (row[key] for key in ("lhs_count", "rhs_count", "pair_count", "baskets"))
     assert 0 <= pair <= min(lhs, rhs) <= max(lhs, rhs) <= total

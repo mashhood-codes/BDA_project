@@ -1,0 +1,12 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+  "download_source": "https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci",
+  "raw_filename": "online_retail_II.csv.zip",
+  "raw_bytes": 15217139,
+  "raw_sha256": "cd8933885509825c8e78db04d697c58e62909ded854c4084e094bd31f7e417cc",
+  "csv_bytes": 125755321,
+  "raw_invoice_lines": 1067371,
+  "sheets": {
+    "online_retail_II.csv": 1067371
+  }
+}

@@ -1,0 +1,127 @@
+[
+  {
+    "month": "2009-12",
+    "invoices": 1666,
+    "sales_gbp": 797738.02
+  },
+  {
+    "month": "2010-01",
+    "invoices": 1049,
+    "sales_gbp": 612271.2
+  },
+  {
+    "month": "2010-02",
+    "invoices": 1189,
+    "sales_gbp": 537893.54
+  },
+  {
+    "month": "2010-03",
+    "invoices": 1647,
+    "sales_gbp": 761665.62
+  },
+  {
+    "month": "2010-04",
+    "invoices": 1435,
+    "sales_gbp": 646233.18
+  },
+  {
+    "month": "2010-05",
+    "invoices": 1484,
+    "sales_gbp": 643474.28
+  },
+  {
+    "month": "2010-06",
+    "invoices": 1612,
+    "sales_gbp": 696439.47
+  },
+  {
+    "month": "2010-07",
+    "invoices": 1507,
+    "sales_gbp": 632983.51
+  },
+  {
+    "month": "2010-08",
+    "invoices": 1402,
+    "sales_gbp": 674036.87
+  },
+  {
+    "month": "2010-09",
+    "invoices": 1789,
+    "sales_gbp": 869224.44
+  },
+  {
+    "month": "2010-10",
+    "invoices": 2244,
+    "sales_gbp": 1094357.68
+  },
+  {
+    "month": "2010-11",
+    "invoices": 2719,
+    "sales_gbp": 1429553.47
+  },
+  {
+    "month": "2010-12",
+    "invoices": 1550,
+    "sales_gbp": 775572.23
+  },
+  {
+    "month": "2011-01",
+    "invoices": 1081,
+    "sales_gbp": 670361.99
+  },
+  {
+    "month": "2011-02",
+    "invoices": 1093,
+    "sales_gbp": 507783.42
+  },
+  {
+    "month": "2011-03",
+    "invoices": 1440,
+    "sales_gbp": 689708.49
+  },
+  {
+    "month": "2011-04",
+    "invoices": 1235,
+    "sales_gbp": 515354.78
+  },
+  {
+    "month": "2011-05",
+    "invoices": 1668,
+    "sales_gbp": 739914.35
+  },
+  {
+    "month": "2011-06",
+    "invoices": 1525,
+    "sales_gbp": 737558.98
+  },
+  {
+    "month": "2011-07",
+    "invoices": 1452,
+    "sales_gbp": 688144.79
+  },
+  {
+    "month": "2011-08",
+    "invoices": 1339,
+    "sales_gbp": 724196.76
+  },
+  {
+    "month": "2011-09",
+    "invoices": 1818,
+    "sales_gbp": 1028313.8
+  },
+  {
+    "month": "2011-10",
+    "invoices": 2005,
+    "sales_gbp": 1103310.96
+  },
+  {
+    "month": "2011-11",
+    "invoices": 2751,
+    "sales_gbp": 1452112.69
+  },
+  {
+    "month": "2011-12",
+    "invoices": 816,
+    "sales_gbp": 614487.63
+  }
+]

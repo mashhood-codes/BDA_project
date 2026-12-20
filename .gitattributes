@@ -1,3 +1,5 @@
 *.sh text eol=lf
 *.py text eol=lf
 *.hql text eol=lf
+dashboard/*.html -diff linguist-generated=true whitespace=-blank-at-eol
+docs/results/hive-results.tsv whitespace=-blank-at-eol
