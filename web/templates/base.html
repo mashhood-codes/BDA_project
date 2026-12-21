@@ -6,7 +6,9 @@
 </head><body>
 {% if current_user %}
 <div class="app-shell">
+<button class="nav-backdrop" type="button" aria-label="Close navigation" tabindex="-1"></button>
 <aside class="sidebar" id="sidebar">
+  <button class="sidebar-close" type="button" aria-label="Close navigation">×</button>
   <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-icon"><i></i><i></i><i></i></span><span>Retail<span class="brand-accent">Lens</span><small>RETAIL INTELLIGENCE</small></span></a>
   <div class="workspace"><span class="avatar">{{ current_user.shop[:1]|upper }}</span><div><strong>{{ current_user.shop }}</strong><small>{{ "Read-only demo" if demo_only else "Owner workspace" }}</small></div></div>
   <nav aria-label="Main navigation">
@@ -23,7 +25,7 @@
 <header class="topbar"><button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button><span class="breadcrumb">Workspace <b>/</b> {% block crumb %}Overview{% endblock %}</span>
 <div class="top-actions">{% if demo_only %}<span class="badge">UCI benchmark</span>{% elif data %}<form method="post" action="{{ url_for('switch_source') }}" class="source-select"><input type="hidden" name="csrf" value="{{ csrf }}"><label for="source">Data source</label><select id="source" name="source" onchange="this.form.submit()"><option value="demo" {% if data.benchmark %}selected{% endif %}>UCI benchmark</option><option value="shop" {% if not data.benchmark %}selected{% endif %} {% if not has_upload %}disabled{% endif %}>My shop</option></select></form>{% endif %}<div class="user-circle" title="{{ current_user.email }}">{{ current_user.shop[:1]|upper }}</div></div></header>
 <div class="content">
-{% if demo_only %}<div class="alert" role="status"><strong>Benchmark demo · Read-only.</strong> Sales, product and customer analytics are available. Connect PostgreSQL to enable signup, private uploads, and inventory edits.</div>{% endif %}
+{% if demo_only %}<div class="alert demo-notice" role="status"><div><strong>Benchmark demo · Read-only</strong> — Connect PostgreSQL to enable signup, private uploads, and inventory edits.</div></div>{% endif %}
 {% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert {{ category }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}
 {% block content %}{% endblock %}
 <footer>RetailLens <span>·</span> {{ 'Measured UCI benchmark outputs' if data and data.benchmark else 'Private shop workspace' }} <span>·</span> Sales values in GBP; positive sales before refunds</footer>
