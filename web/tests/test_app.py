@@ -4,6 +4,7 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 # Avoid writing development database into project during tests.
 _TEST_DATA = tempfile.TemporaryDirectory()
@@ -99,6 +100,19 @@ class TestApplication(unittest.TestCase):
         self.assertIn(b"store.csv",self.client.get("/dashboard").data)
         self.post("/data/delete",{})
         self.assertNotIn(b"store.csv",self.client.get("/dashboard").data)
+
+    def test_hosted_demo_is_read_only(self):
+        with patch.dict(os.environ, {"VERCEL":"1"}, clear=True):
+            app=create_app({"TESTING":True,"DATABASE_URL":None,"SECRET_KEY":"test-demo-secret"})
+        client=app.test_client()
+        self.assertNotIn("retail_db",app.extensions)
+        self.assertEqual(client.get("/",follow_redirects=True).status_code,200)
+        self.assertIn(b"Read-only",client.get("/dashboard").data)
+        for route in ("sales","products","customers","bundles","eda","inventory","data","settings","login","signup","export/sales"):
+            self.assertEqual(client.get("/"+route).status_code,200,route)
+        self.assertEqual(client.get("/health").json["database"],"not configured")
+        for route in ("signup","login","inventory","inventory/delete","data","data/delete","source","settings"):
+            self.assertEqual(client.post("/"+route,data={"email":"test@example.test"}).status_code,503,route)
 
     def test_import_audit(self):
         data=analyze_csv(CSV,"store.csv")

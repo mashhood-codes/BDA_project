@@ -27,10 +27,10 @@ def now():
 def create_app(config=None):
     app = Flask(__name__)
     local_dir = Path(os.environ.get("DATA_DIR", BASE / "data"))
-    on_vercel = bool(os.environ.get("VERCEL"))
+    on_vercel = bool(os.environ.get("VERCEL")) or os.environ.get("RETAILLENS_HOSTED") == "1"
     app.config.update(
         SECRET_KEY=os.environ.get("SECRET_KEY"),
-        DATABASE_URL=os.environ.get("DATABASE_URL"),
+        DATABASE_URL=os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL"),
         DATABASE_PATH=str(local_dir / "retail.sqlite3"),
         MAX_CONTENT_LENGTH=10 * 1024 * 1024,
         SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
@@ -39,12 +39,16 @@ def create_app(config=None):
     )
     if config:
         app.config.update(config)
-    if on_vercel and (not app.config["DATABASE_URL"] or not app.config["SECRET_KEY"]):
+    demo_only = on_vercel and not app.config["DATABASE_URL"]
+    if on_vercel and not app.config["SECRET_KEY"] and not demo_only:
         @app.route("/", defaults={"path": ""})
         @app.route("/<path:path>")
         def setup_required(path):
-            return "RetailLens requires a persistent PostgreSQL DATABASE_URL and a random SECRET_KEY before hosting.", 503
+            return "RetailLens requires a random SECRET_KEY before enabling hosted accounts.", 503
         return app
+    if demo_only and not app.config["SECRET_KEY"]:
+        # Read-only mode never stores credentials or accepts writes.
+        app.config["SECRET_KEY"] = secrets.token_hex(32)
     if not app.config["SECRET_KEY"]:
         local_dir.mkdir(parents=True, exist_ok=True)
         keyfile = local_dir / ".session-key"
@@ -55,13 +59,21 @@ def create_app(config=None):
         except FileExistsError:
             pass
         app.config["SECRET_KEY"] = keyfile.read_text().strip()
-    db = Database(app.config["DATABASE_URL"], app.config["DATABASE_PATH"])
-    db.init()
-    app.extensions["retail_db"] = db
-    dummy_hash = generate_password_hash(secrets.token_hex(32))
+    db = None if demo_only else Database(app.config["DATABASE_URL"], app.config["DATABASE_PATH"])
+    if db is not None:
+        db.init()
+        app.extensions["retail_db"] = db
+    dummy_hash = None if demo_only else generate_password_hash(secrets.token_hex(32))
 
     @app.before_request
     def start_request():
+        if demo_only:
+            # Public benchmark has no identity, no database, and no account state.
+            # Reject all mutations before parsing uploads or credentials.
+            if request.method not in ("GET", "HEAD", "OPTIONS"):
+                abort(503, "A PostgreSQL database must be connected before account or shop data can be saved.")
+            g.user = None if request.endpoint in ("index", "login", "signup", "static", "health") else {"id": None, "shop": "Benchmark demo", "email": "Read-only demo"}
+            return
         g.user = db.one("SELECT id,email,shop FROM users WHERE id=?", (session.get("user_id"),)) if session.get("user_id") else None
         if request.method == "POST":
             if not hmac.compare_digest(str(session.get("csrf", "")), str(request.form.get("csrf", ""))) or not session.get("csrf"):
@@ -87,6 +99,8 @@ def create_app(config=None):
         return wrapped
 
     def source():
+        if demo_only:
+            return DEMO, False
         preference = db.one("SELECT source FROM preferences WHERE user_id=?", (g.user["id"],))
         row = db.one("SELECT payload,uploaded_at FROM datasets WHERE user_id=?", (g.user["id"],))
         if preference and preference["source"] == "shop" and row:
@@ -103,6 +117,8 @@ def create_app(config=None):
         return start, end, filtered_months(data, start, end)
 
     def inventory_rows():
+        if demo_only:
+            return []
         return db.all("SELECT sku,description,on_hand,reorder_level,updated_at FROM inventory WHERE user_id=? ORDER BY sku", (g.user["id"],))
 
     @app.template_filter("money")
@@ -116,11 +132,11 @@ def create_app(config=None):
         return "{:.1%}".format(n or 0)
     @app.context_processor
     def template_globals():
-        return {"csrf": session.get("csrf"), "current_user": g.get("user")}
+        return {"csrf": session.get("csrf"), "current_user": g.get("user"), "demo_only": demo_only}
 
     @app.get("/")
     def index():
-        return redirect(url_for("dashboard" if g.user else "login"))
+        return redirect(url_for("dashboard" if g.user or demo_only else "login"))
 
     @app.route("/login", methods=["GET", "POST"])
     def login():
@@ -360,6 +376,8 @@ def create_app(config=None):
 
     @app.get("/health")
     def health():
+        if demo_only:
+            return {"status":"ok", "mode":"read-only benchmark", "database":"not configured"}
         db.one("SELECT 1")
         return {"status":"ok"}
     return app
