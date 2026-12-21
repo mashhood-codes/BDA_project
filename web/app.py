@@ -72,7 +72,8 @@ def create_app(config=None):
             # Reject all mutations before parsing uploads or credentials.
             if request.method not in ("GET", "HEAD", "OPTIONS"):
                 abort(503, "A PostgreSQL database must be connected before account or shop data can be saved.")
-            g.user = None if request.endpoint in ("index", "login", "signup", "static", "health") else {"id": None, "shop": "Benchmark demo", "email": "Read-only demo"}
+            g.user = None
+            g.report_view = bool(session.get("public_report"))
             return
         g.user = db.one("SELECT id,email,shop FROM users WHERE id=?", (session.get("user_id"),)) if session.get("user_id") else None
         if request.method == "POST":
@@ -94,6 +95,14 @@ def create_app(config=None):
         @functools.wraps(fn)
         def wrapped(*args, **kwargs):
             if not g.user:
+                return redirect(url_for("login"))
+            return fn(*args, **kwargs)
+        return wrapped
+
+    def reporting_access(fn):
+        @functools.wraps(fn)
+        def wrapped(*args, **kwargs):
+            if not g.user and not (demo_only and g.get("report_view")):
                 return redirect(url_for("login"))
             return fn(*args, **kwargs)
         return wrapped
@@ -132,11 +141,20 @@ def create_app(config=None):
         return "{:.1%}".format(n or 0)
     @app.context_processor
     def template_globals():
-        return {"csrf": session.get("csrf"), "current_user": g.get("user"), "demo_only": demo_only}
+        return {"csrf": session.get("csrf"), "current_user": g.get("user"), "demo_only": demo_only, "report_view": demo_only and g.get("report_view", False) and request.endpoint in ("dashboard", "sales", "products", "customers", "bundles", "eda", "export")}
 
     @app.get("/")
     def index():
-        return redirect(url_for("dashboard" if g.user or demo_only else "login"))
+        if g.user:
+            return redirect(url_for("dashboard"))
+        return render_template("landing.html")
+
+    @app.get("/reports")
+    def public_reports():
+        if not demo_only:
+            return redirect(url_for("dashboard" if g.user else "login"))
+        session["public_report"] = True
+        return redirect(url_for("dashboard"))
 
     @app.route("/login", methods=["GET", "POST"])
     def login():
@@ -200,7 +218,7 @@ def create_app(config=None):
         return redirect(url_for("dashboard"))
 
     @app.get("/dashboard")
-    @signed_in
+    @reporting_access
     def dashboard():
         data, has_upload = source()
         start,end,months = selection(data)
@@ -212,14 +230,14 @@ def create_app(config=None):
                                low=sum(x["on_hand"] <= x["reorder_level"] for x in inv), inventory_count=len(inv))
 
     @app.get("/sales")
-    @signed_in
+    @reporting_access
     def sales():
         data, has_upload = source()
         start,end,months = selection(data)
         return render_template("sales.html", data=data,has_upload=has_upload,start=start,end=end,months=months)
 
     @app.get("/products")
-    @signed_in
+    @reporting_access
     def products():
         data,has_upload = source()
         search = request.args.get("q","").strip()[:100]
@@ -230,7 +248,7 @@ def create_app(config=None):
         return render_template("products.html",data=data,has_upload=has_upload,rows=rows[:250],total=len(rows),q=search,sort=sort)
 
     @app.get("/customers")
-    @signed_in
+    @reporting_access
     def customers():
         data,has_upload=source()
         total=sum(r["customers"] for r in data["frequency"])
@@ -238,7 +256,7 @@ def create_app(config=None):
         return render_template("customers.html",data=data,has_upload=has_upload,total=total,repeat_rate=repeat/total if total else 0)
 
     @app.get("/bundles")
-    @signed_in
+    @reporting_access
     def bundles():
         data,has_upload=source()
         scope=request.args.get("segment","all")
@@ -261,7 +279,7 @@ def create_app(config=None):
         return render_template("bundles.html",data=data,has_upload=has_upload,rows=rows,scope=scope,confidence=confidence,pairs=pairs,lift=lift,q=q)
 
     @app.get("/eda")
-    @signed_in
+    @reporting_access
     def eda():
         data,has_upload=source()
         start,end,months=selection(data)
@@ -328,7 +346,7 @@ def create_app(config=None):
         return redirect(url_for("data_page"))
 
     @app.get("/export/<kind>")
-    @signed_in
+    @reporting_access
     def export(kind):
         data,_=source()
         if kind=="sales":
@@ -341,6 +359,8 @@ def create_app(config=None):
             else:
                 rows=data["products"];fields=["stock_code","description","units","sales_gbp"]
         elif kind=="inventory":
+            if not g.user:
+                return redirect(url_for("login"))
             rows=inventory_rows();fields=["sku","description","on_hand","reorder_level","updated_at"]
         else:
             abort(404)
