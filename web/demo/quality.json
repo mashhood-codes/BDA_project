@@ -1,0 +1,16 @@
+{
+  "spark_version": "4.0.1",
+  "raw_invoice_lines": 1067371,
+  "source_sheets": {
+    "online_retail_II.csv": 1067371
+  },
+  "exact_duplicate_lines_removed": 34335,
+  "unique_rows_by_status": {
+    "cancellation": 19104,
+    "non_merchandise": 4699,
+    "invalid_or_adjustment": 6019,
+    "sale": 1003214
+  },
+  "eligible_sale_lines_without_customer_id": 226637,
+  "eligible_invoices": 39516
+}

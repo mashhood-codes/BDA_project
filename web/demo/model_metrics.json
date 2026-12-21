@@ -1,0 +1,30 @@
+{
+  "training_cutoffs": [
+    "2010-06-01",
+    "2010-09-01",
+    "2010-12-01",
+    "2011-03-01",
+    "2011-06-01"
+  ],
+  "test_cutoff": "2011-09-01",
+  "lookback_days": 180,
+  "prediction_days": 60,
+  "training_snapshots": 14935,
+  "test_customers": 2768,
+  "test_repeat_rate": 0.4895231213872832,
+  "accuracy": 0.661849710982659,
+  "precision": 0.7971631205673759,
+  "recall": 0.414760147601476,
+  "f1": 0.545631067961165,
+  "roc_auc": 0.7288786518438433,
+  "pr_auc": 0.7495025102983138,
+  "majority_baseline_accuracy": 0.5104768786127167,
+  "confusion": {
+    "tp": 562,
+    "fp": 143,
+    "tn": 1270,
+    "fn": 793
+  },
+  "kmeans_k": 3,
+  "held_out_silhouette": 0.5155734583675315
+}

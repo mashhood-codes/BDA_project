@@ -1,0 +1,18 @@
+[
+  {
+    "basket_size": "1",
+    "invoices": 3208
+  },
+  {
+    "basket_size": "2-5",
+    "invoices": 5625
+  },
+  {
+    "basket_size": "6-15",
+    "invoices": 11052
+  },
+  {
+    "basket_size": "16+",
+    "invoices": 19631
+  }
+]

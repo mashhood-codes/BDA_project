@@ -2,6 +2,18 @@
 
 A reproducible retail analytics pipeline for CS323L Big Data Analytics, Track B, E-Commerce and Retail. It identifies best-selling merchandise, measures repeat purchasing across customer segments, and checks whether product associations discovered in earlier invoices recur in later baskets.
 
+## RetailLens web application
+
+RetailLens is a separate, authenticated end-user application backed by the existing measured analytical exports. Shop owners can register, explore sales, products, retention, FP-Growth associations and EDA, import a bounded sales CSV, maintain their actual inventory and export results. The original distributed analysis and dashboard remain available.
+
+### Run the full web application locally
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:8000** and create an account. A Docker volume persists accounts, inventory and private uploaded aggregates. No external database or downloaded UCI dataset is required for the benchmark mode. See [web application guide](web/README.md) for development, hosting, limitations and refreshing the Spark/Hive exports.
+
 ## Project files
 
 The numbered pipeline lives in [`code/`](code/), the local service setup in [`infra/`](infra/), and the entry point in [`run.sh`](run.sh).

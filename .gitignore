@@ -5,3 +5,5 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .env
+/web/data/
+/web/.env
