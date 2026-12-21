@@ -4,7 +4,7 @@ A reproducible retail analytics pipeline for CS323L Big Data Analytics, Track B,
 
 ## RetailLens web application
 
-RetailLens is a separate, authenticated end-user application backed by the existing measured analytical exports. Shop owners can register, explore sales, products, retention, FP-Growth associations and EDA, import a bounded sales CSV, maintain their actual inventory and export results. The original distributed analysis and dashboard remain available.
+RetailLens is a separate, authenticated end-user application backed by the existing measured analytical exports. Shop owners can register, explore sales, products, retention, FP-Growth associations and EDA, import a bounded sales CSV, maintain their actual inventory and export results. The original distributed analysis and dashboard remain available. [Hosted RetailLens](https://bda-aumc-project.vercel.app/) presents a public product entry page and optional published historical analysis. Persistent accounts and private shop data on Vercel require PostgreSQL.
 
 ### Run the full web application locally
 

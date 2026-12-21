@@ -48,6 +48,7 @@ class TestApplication(unittest.TestCase):
 
     def test_auth_navigation_and_logout(self):
         self.assertEqual(self.client.get("/dashboard").status_code,302)
+        self.assertIn(b"Create account",self.client.get("/").data)
         self.signup()
         for route in ("dashboard","sales","products","customers","bundles","eda","inventory","data","settings","health","products?sort=sales_gbp"):
             self.assertEqual(self.client.get("/"+route).status_code,200,route)
@@ -106,10 +107,17 @@ class TestApplication(unittest.TestCase):
             app=create_app({"TESTING":True,"DATABASE_URL":None,"SECRET_KEY":"test-demo-secret"})
         client=app.test_client()
         self.assertNotIn("retail_db",app.extensions)
-        self.assertEqual(client.get("/",follow_redirects=True).status_code,200)
-        self.assertIn(b"Read-only",client.get("/dashboard").data)
-        for route in ("sales","products","customers","bundles","eda","inventory","data","settings","login","signup","export/sales"):
+        home=client.get("/")
+        self.assertEqual(home.status_code,200)
+        self.assertIn(b"Create account",home.data)
+        self.assertIn(b"Sign in",home.data)
+        self.assertEqual(client.get("/dashboard").status_code,302)
+        self.assertEqual(client.get("/reports",follow_redirects=True).status_code,200)
+        self.assertIn(b"Published historical analytics",client.get("/dashboard").data)
+        for route in ("sales","products","customers","bundles","eda","login","signup","export/sales"):
             self.assertEqual(client.get("/"+route).status_code,200,route)
+        for route in ("inventory","data","settings","export/inventory"):
+            self.assertEqual(client.get("/"+route).status_code,302,route)
         self.assertEqual(client.get("/health").json["database"],"not configured")
         for route in ("signup","login","inventory","inventory/delete","data","data/delete","source","settings"):
             self.assertEqual(client.post("/"+route,data={"email":"test@example.test"}).status_code,503,route)
