@@ -1,0 +1,26 @@
+[
+  {
+    "segment": 0,
+    "customers": 932,
+    "avg_recency_days": 126.61695278969957,
+    "avg_invoices": 1.1813304721030042,
+    "avg_spend_gbp": 346.2495815450644,
+    "observed_repeat_rate": 0.3272532188841202
+  },
+  {
+    "segment": 1,
+    "customers": 731,
+    "avg_recency_days": 27.300957592339262,
+    "avg_invoices": 6.528043775649794,
+    "avg_spend_gbp": 3500.2562380300965,
+    "observed_repeat_rate": 0.7961696306429549
+  },
+  {
+    "segment": 2,
+    "customers": 1105,
+    "avg_recency_days": 42.143891402714935,
+    "avg_invoices": 1.730316742081448,
+    "avg_spend_gbp": 547.9160814479637,
+    "observed_repeat_rate": 0.4235294117647059
+  }
+]

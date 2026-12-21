@@ -1,0 +1,62 @@
+[
+  {
+    "country": "United Kingdom",
+    "known_customers": 5334,
+    "invoices": 36184,
+    "sales_gbp": 16799849.9
+  },
+  {
+    "country": "EIRE",
+    "known_customers": 3,
+    "invoices": 581,
+    "sales_gbp": 623414.16
+  },
+  {
+    "country": "Netherlands",
+    "known_customers": 22,
+    "invoices": 216,
+    "sales_gbp": 549773.41
+  },
+  {
+    "country": "Germany",
+    "known_customers": 107,
+    "invoices": 753,
+    "sales_gbp": 383289.0
+  },
+  {
+    "country": "France",
+    "known_customers": 93,
+    "invoices": 598,
+    "sales_gbp": 311090.29
+  },
+  {
+    "country": "Australia",
+    "known_customers": 15,
+    "invoices": 89,
+    "sales_gbp": 167800.01
+  },
+  {
+    "country": "Spain",
+    "known_customers": 38,
+    "invoices": 144,
+    "sales_gbp": 97766.75
+  },
+  {
+    "country": "Switzerland",
+    "known_customers": 22,
+    "invoices": 85,
+    "sales_gbp": 94024.59
+  },
+  {
+    "country": "Sweden",
+    "known_customers": 19,
+    "invoices": 99,
+    "sales_gbp": 86319.14
+  },
+  {
+    "country": "Denmark",
+    "known_customers": 12,
+    "invoices": 42,
+    "sales_gbp": 67422.69
+  }
+]

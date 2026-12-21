@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "macros.html" import heading %}{% block title %}Settings{% endblock %}{% block crumb %}Settings{% endblock %}
+{% block content %}
+{% call heading('Workspace settings','Manage your shop identity and account.') %}{% endcall %}
+<section class="panel narrow"><h2>Shop details</h2><form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Shop name<input name="shop" value="{{ current_user.shop }}" required maxlength="100"></label><label>Account email<input value="{{ current_user.email }}" disabled></label><button class="btn primary">Save settings</button></form></section>
+{% endblock %}

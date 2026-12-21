@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "macros.html" import heading,dates,chart,month_table,kpi,scope %}{% block title %}Sales analytics{% endblock %}{% block crumb %}Sales analytics{% endblock %}
+{% block content %}
+{% call heading('Sales analytics','Compare revenue and order activity across available months.') %}<a class="btn secondary" href="{{ url_for('export',kind='sales',start=start,end=end) }}">↓ Export CSV</a>{% endcall %}
+{{ scope(data) }} {{ dates(start,end,'sales') }}
+<div class="metrics-grid three">{{ kpi('Selected-period sales',months|sum(attribute='sales_gbp')|money,'Positive merchandise sales') }}{{ kpi('Monthly invoice counts',months|sum(attribute='invoices')|num,'Sum of monthly distinct counts') }}{% set invoices=months|sum(attribute='invoices') %}{{ kpi('Sales per invoice',((months|sum(attribute='sales_gbp'))/invoices if invoices else 0)|money,'Selected months') }}</div>
+<div class="grid half"><section class="panel"><h2>Monthly revenue</h2><p>Sales in GBP before refund reconciliation</p>{{ chart(months,'month','sales_gbp','line','money') }}</section><section class="panel"><h2>Invoice volume</h2><p>Distinct invoices within each month</p>{{ chart(months,'month','invoices','bar') }}</section></div>
+<section class="panel"><h2>Monthly breakdown</h2><p>Download the filtered results for reporting.</p>{{ month_table(months) }}</section>
+{% endblock %}

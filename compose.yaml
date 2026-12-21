@@ -1,0 +1,14 @@
+services:
+  retail-web:
+    build:
+      context: ./web
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - retail-data:/data
+    environment:
+      DATA_DIR: /data
+      COOKIE_SECURE: "0"
+    restart: unless-stopped
+volumes:
+  retail-data:
