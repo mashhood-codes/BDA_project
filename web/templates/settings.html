@@ -1,5 +1,7 @@
 {% extends "base.html" %}{% from "macros.html" import heading %}{% block title %}Settings{% endblock %}{% block crumb %}Settings{% endblock %}
 {% block content %}
+{% if demo_only %}<section class="panel"><h2>Workspace settings</h2><p>Private shop settings and account management are unavailable in the read-only benchmark.</p><a class="btn secondary" href="{{ url_for('dashboard') }}">Return to dashboard</a></section>{% else %}
 {% call heading('Workspace settings','Manage your shop identity and account.') %}{% endcall %}
 <section class="panel narrow"><h2>Shop details</h2><form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Shop name<input name="shop" value="{{ current_user.shop }}" required maxlength="100"></label><label>Account email<input value="{{ current_user.email }}" disabled></label><button class="btn primary">Save settings</button></form></section>
+{% endif %}
 {% endblock %}
